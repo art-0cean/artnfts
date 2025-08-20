@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtOcean — NFT Gallery</title>
+  <meta name="description" content="ArtOcean: a simple, customizable NFT gallery for images, GIFs, and videos hosted on GitHub Pages.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/wave.svg" alt="" class="logo" aria-hidden="true">
+      <span>ArtOcean</span>
+    </div>
+    <nav>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <button id="openSettings" class="ghost">Settings</button>
+      <a id="openseaLink" class="primary" target="_blank" rel="noopener">OpenSea</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <h1>Welcome to <span class="accent">ArtOcean</span></h1>
+      <p>Showcase your NFTs—PNG, JPG, GIF, and MP4—on a fast, free GitHub Pages site.</p>
+      <div class="cta-row">
+        <a href="#gallery" class="primary large">View Gallery</a>
+        <a href="#howto" class="ghost large">How to upload</a>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <h2>Gallery</h2>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="emptyState" class="empty hidden">
+        <p>No media yet. Upload files into the <code>/media</code> folder of this repo (PNG, JPG, JPEG, GIF, MP4, WEBM) and refresh.</p>
+      </div>
+    </section>
+
+    <section id="howto" class="howto">
+      <h2>How to upload your NFTs</h2>
+      <ol>
+        <li>Go to your repository on GitHub and open the <code>media</code> folder.</li>
+        <li>Click <strong>Add file → Upload files</strong> and drop your PNG/JPG/GIF/MP4/WEBM.</li>
+        <li>Commit to <code>main</code>. Wait for Pages to build, then refresh this site.</li>
+      </ol>
+      <p><em>Tip:</em> Rename files to something nice (e.g., <code>dream-wave.gif</code>). Thumbnails and videos are generated automatically.</p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <ul id="contactList" class="contact-list"></ul>
+    </section>
+  </main>
+
+  <dialog id="lightbox">
+    <button id="lightboxClose" class="close" aria-label="Close">✕</button>
+    <div id="lightboxInner"></div>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings">
+      <header>
+        <h3>Site Settings</h3>
+        <button class="close" aria-label="Close">✕</button>
+      </header>
+      <section>
+        <h4>Theme</h4>
+        <label class="row">
+          <span>Mode</span>
+          <select id="themeMode">
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </section>
+      <section>
+        <h4>Background</h4>
+        <label class="row">
+          <span>Solid color</span>
+          <input type="color" id="bgColorPicker" value="#0e1116">
+        </label>
+        <label class="row">
+          <span>Gradient preset</span>
+          <select id="bgGradient">
+            <option value="">None</option>
+            <option value="linear-gradient(135deg, #0f2027, #203a43, #2c5364)">Deep ocean</option>
+            <option value="linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d)">Aurora</option>
+            <option value="radial-gradient(circle at 20% 20%, #0d0d0d, #1f2937)">Vignette</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Background image URL</span>
+          <input id="bgImageUrl" type="url" placeholder="https://example.com/bg.jpg">
+        </label>
+        <button id="applyBackground" class="primary">Apply</button>
+        <button id="resetBackground" class="ghost">Reset</button>
+      </section>
+      <section>
+        <h4>Links</h4>
+        <label class="row">
+          <span>OpenSea collection slug</span>
+          <input id="openseaSlug" type="text" placeholder="your-collection-slug">
+        </label>
+        <label class="row">
+          <span>Contact email</span>
+          <input id="contactEmail" type="email" placeholder="you@example.com">
+        </label>
+        <label class="row">
+          <span>Twitter/X</span>
+          <input id="contactX" type="text" placeholder="@handle">
+        </label>
+        <label class="row">
+          <span>Instagram</span>
+          <input id="contactIG" type="text" placeholder="@handle">
+        </label>
+        <button id="saveLinks" class="primary">Save</button>
+      </section>
+      <footer>
+        <small>Settings are saved in your browser only.</small>
+      </footer>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> ArtOcean. Built with ❤️ on GitHub Pages.</p>
+  </footer>
+</body>
+</html>
